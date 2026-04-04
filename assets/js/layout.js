@@ -93,7 +93,6 @@
             <li><a href="products.html">8 Pastillas — $160.000</a></li>\
             <li><a href="products.html">12 Pastillas — $220.000</a></li>\
             <li><a href="metodo-ive.html">Método IVE</a></li>\
-            <li><a href="faqs.html">Preguntas Frecuentes</a></li>\
           </ul>\
         </div>\
       </div>\
@@ -104,7 +103,6 @@
             <li><a href="index.html">Inicio</a></li>\
             <li><a href="products.html">Productos</a></li>\
             <li><a href="metodo-ive.html">Método IVE</a></li>\
-            <li><a href="faqs.html">FAQ</a></li>\
             <li><a href="contact.html">Contacto</a></li>\
           </ul>\
         </div>\
