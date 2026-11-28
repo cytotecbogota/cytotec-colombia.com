@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /template/
+Disallow: /old-web/
+
+Sitemap: https://www.cytotec-colombia.com/sitemap.xml
