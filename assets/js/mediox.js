@@ -495,6 +495,18 @@
       medioxowlCarousel.each(function () {
         let elm = $(this);
         let options = elm.data("owl-options");
+        if (elm.hasClass("main-slider-one__carousel")) {
+          elm.on("initialized.owl.carousel refreshed.owl.carousel", function () {
+            $(this)
+              .find(".owl-item.cloned h1")
+              .each(function () {
+                let clonedHeading = $(this);
+                $("<h2>", { class: clonedHeading.attr("class") })
+                  .append(clonedHeading.contents())
+                  .replaceAll(clonedHeading);
+              });
+          });
+        }
         let thmOwlCarousel = elm.owlCarousel(
           "object" === typeof options ? options : JSON.parse(options)
         );
