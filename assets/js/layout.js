@@ -100,10 +100,21 @@
         <div class="footer-widget footer-widget--links">\
           <h2 class="footer-widget__title">enlaces <span>útiles</span></h2>\
           <ul class="list-unstyled footer-widget__links">\
-            <li><a href="index.html">Inicio</a></li>\
-            <li><a href="products.html">Productos</a></li>\
-            <li><a href="metodo-ive.html">Método IVE</a></li>\
-            <li><a href="contact.html">Contacto</a></li>\
+            <li><a href="index.html">Página de inicio</a></li>\
+            <li><a href="products.html">Productos y precios</a></li>\
+            <li><a href="metodo-ive.html">Guía sobre IVE</a></li>\
+            <li><a href="contact.html">Canales de contacto</a></li>\
+          </ul>\
+        </div>\
+      </div>\
+      <div class="col-xl-4 col-lg-6 col-md-7 wow fadeInUp" data-wow-duration="1500ms" data-wow-delay="300ms">\
+        <div class="footer-widget footer-widget--links">\
+          <h2 class="footer-widget__title">Compartir esta página</h2>\
+          <ul class="list-unstyled footer-widget__links">\
+            <li><a data-share="whatsapp" href="#" target="_blank" rel="noopener noreferrer">Compartir en WhatsApp</a></li>\
+            <li><a data-share="facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a></li>\
+            <li><a data-share="x" href="#" target="_blank" rel="noopener noreferrer">X</a></li>\
+            <li><a data-share="telegram" href="#" target="_blank" rel="noopener noreferrer">Telegram</a></li>\
           </ul>\
         </div>\
       </div>\
@@ -227,6 +238,18 @@
 
   var footerEl = document.getElementById("site-footer");
   if (footerEl) footerEl.outerHTML = footerHtml;
+
+  var shareUrl = encodeURIComponent(window.location.href.split("#")[0]);
+  var shareText = encodeURIComponent(document.title);
+  var shareTargets = {
+    whatsapp: "https://wa.me/?text=" + shareText + "%20" + shareUrl,
+    facebook: "https://www.facebook.com/sharer/sharer.php?u=" + shareUrl,
+    x: "https://twitter.com/intent/tweet?url=" + shareUrl + "&text=" + shareText,
+    telegram: "https://t.me/share/url?url=" + shareUrl + "&text=" + shareText,
+  };
+  document.querySelectorAll("[data-share]").forEach(function (link) {
+    link.href = shareTargets[link.dataset.share] || "#";
+  });
 
   document.body.insertAdjacentHTML("beforeend", overlaysHtml);
 
